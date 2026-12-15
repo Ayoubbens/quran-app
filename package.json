@@ -1,0 +1,17 @@
+{
+  "name": "quran-ayoub-app",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Quran app from Al-Ala to An-Nas",
+  "scripts": {
+    "copy:web": "node scripts/copy-web.mjs",
+    "android:sync": "npm run copy:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

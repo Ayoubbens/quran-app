@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>القرآن الكريم | من الأعلى إلى الناس</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="themeToggle" aria-label="تغيير المظهر">◐</button>
+      <div class="brand">
+        <span class="brand-mark">۞</span>
+        <span>القرآن الكريم</span>
+      </div>
+      <button class="icon-button" id="homeButton" aria-label="الرئيسية">⌂</button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen active">
+        <div class="hero">
+          <div class="hero-ornament">﷽</div>
+          <p class="eyebrow">وردك من القرآن</p>
+          <h1>طمأنينةٌ تبدأ بآية</h1>
+          <p class="hero-copy">من سورة الأعلى إلى سورة الناس</p>
+        </div>
+        <div class="home-actions">
+          <button class="main-action" data-go="reading">
+            <span class="action-icon">۞</span>
+            <span><strong>القراءة</strong><small>اقرأ السور بخط واضح ومريح</small></span>
+            <span class="chevron">‹</span>
+          </button>
+          <button class="main-action" data-go="listening">
+            <span class="action-icon">♫</span>
+            <span><strong>الاستماع</strong><small>اختر القارئ والسورة</small></span>
+            <span class="chevron">‹</span>
+          </button>
+          <button class="main-action" data-go="downloads">
+            <span class="action-icon">↓</span>
+            <span><strong>السور المحمّلة</strong><small>استمع دون اتصال بالإنترنت</small></span>
+            <span class="chevron">‹</span>
+          </button>
+          <button class="main-action" data-go="settings">
+            <span class="action-icon">⚙</span>
+            <span><strong>الإعدادات</strong><small>حجم الخط وطريقة العرض</small></span>
+            <span class="chevron">‹</span>
+          </button>
+        </div>
+        <p class="home-note">اللهم اجعل القرآن ربيع قلوبنا</p>
+      </section>
+
+      <section id="readingScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">المصحف الشريف</p><h2>اختر السورة</h2></div>
+        </div>
+        <div class="surah-list" id="readingSurahList"></div>
+      </section>
+
+      <section id="readerScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">صفحة القراءة</p><h2 id="readerTitle">السورة</h2></div>
+        </div>
+        <div class="reader-toolbar">
+          <button class="small-control" id="readerMode">وضع المصحف</button>
+          <div class="font-controls">
+            <button class="small-control" id="fontDown" aria-label="تصغير الخط">−</button>
+            <span id="fontValue">32</span>
+            <button class="small-control" id="fontUp" aria-label="تكبير الخط">+</button>
+          </div>
+        </div>
+        <p class="status-line" id="readerStatus" role="status">اختر سورة لعرض آياتها.</p>
+        <div class="reader-content" id="readerContent"></div>
+        <div class="surah-navigation">
+          <button class="small-control" id="previousSurah" type="button">السورة السابقة</button>
+          <button class="small-control" id="nextSurah" type="button">السورة التالية</button>
+        </div>
+        <div class="source-footnote">النص: AlQuran Cloud — إصدار quran-uthmani. <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">المصدر والتوثيق</a></div>
+      </section>
+
+      <section id="listeningScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">التلاوات</p><h2>الاستماع</h2></div>
+        </div>
+        <div class="panel">
+          <label for="reciterSelect">القارئ</label>
+          <select id="reciterSelect"><option value="">جارٍ تحميل القرّاء...</option></select>
+          <label for="audioSurahSelect">السورة</label>
+          <select id="audioSurahSelect"></select>
+          <div class="audio-placeholder">
+            <div class="audio-disc">♫</div>
+            <strong id="audioTitle">اختر القارئ والسورة</strong>
+            <p id="audioStatus" role="status">يتم جلب التلاوات من MP3Quran API.</p>
+            <audio id="audioPlayer" controls preload="none"></audio>
+          </div>
+          <div class="audio-actions audio-navigation">
+            <button class="secondary-button" id="previousAudioSurah" type="button">السورة السابقة</button>
+            <button class="secondary-button" id="repeatAudio" type="button" aria-pressed="false">التكرار: متوقف</button>
+            <button class="secondary-button" id="nextAudioSurah" type="button">السورة التالية</button>
+          </div>
+          <div class="audio-actions">
+            <button class="primary-button" id="playAudio">تحميل رابط التلاوة</button>
+            <button class="secondary-button" id="downloadAudio" disabled>تنزيل للاستماع دون إنترنت</button>
+          </div>
+          <p class="muted small">مصدر التلاوات: MP3Quran API. قد يتطلب التنزيل اتصالًا مستقرًا ويسمح به خادم الملف.</p>
+        </div>
+      </section>
+
+      <section id="downloadsScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">دون إنترنت</p><h2>السور المحمّلة</h2></div>
+        </div>
+        <p class="status-line" id="downloadsStatus">لا توجد سور محمّلة.</p>
+        <div class="download-list" id="downloadList"></div>
+      </section>
+
+      <section id="settingsScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">تخصيص القراءة</p><h2>الإعدادات</h2></div>
+        </div>
+        <div class="panel settings-panel">
+          <div class="setting-row">
+            <div><strong>حجم خط الآيات</strong><small>اختر الحجم المريح للقراءة</small></div>
+            <div class="font-controls">
+              <button class="small-control" id="settingsFontDown">−</button>
+              <span id="settingsFontValue">32</span>
+              <button class="small-control" id="settingsFontUp">+</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong>طريقة عرض الآيات</strong><small>يمكنك التبديل بين الطريقتين</small></div>
+            <button class="small-control" id="settingsMode">وضع المصحف</button>
+          </div>
+          <div class="setting-row">
+            <div><strong>المظهر</strong><small>فاتح أو داكن</small></div>
+            <button class="small-control" id="settingsTheme">تغيير المظهر</button>
+          </div>
+          <button class="main-action about-entry" id="openAbout">
+            <span class="action-icon">ⓘ</span>
+            <span><strong>عن التطبيق</strong><small>اسم المطوّر ومعلومات التطبيق</small></span>
+            <span class="chevron">‹</span>
+          </button>
+        </div>
+        <div class="credit">
+          <strong>مصدر النص القرآني</strong>
+          <p>AlQuran Cloud API — quran-uthmani. يُحمّل النص عند فتح السورة مع التحقق من عدد الآيات.</p>
+          <a href="https://alquran.cloud/api" target="_blank" rel="noreferrer">توثيق AlQuran Cloud</a>
+        </div>
+      </section>
+
+      <section id="aboutScreen" class="screen">
+        <div class="section-heading">
+          <button class="back-button" data-back>رجوع</button>
+          <div><p class="eyebrow">معلومات المشروع</p><h2>عن التطبيق</h2></div>
+        </div>
+        <div class="panel about-panel">
+          <div class="about-emblem">۞</div>
+          <h3>القرآن الكريم</h3>
+          <p class="about-subtitle">من سورة الأعلى إلى سورة الناس</p>
+          <div class="about-detail">
+            <span>المطوّر</span>
+            <strong id="developerName">AyouB</strong>
+          </div>
+          <div class="about-detail">
+            <span>إنستغرام</span>
+            <a class="developer-link" href="https://www.instagram.com/youppa.x0/" target="_blank" rel="noopener noreferrer">@youppa.x0</a>
+          </div>
+          <div class="about-detail">
+            <span>الإصدار</span>
+            <strong>0.2 — نسخة تطويرية</strong>
+          </div>
+          <div class="about-detail">
+            <span>مصدر النص القرآني</span>
+            <strong>AlQuran Cloud — quran-uthmani</strong>
+          </div>
+          <a class="source-link" href="https://tanzil.net" target="_blank" rel="noreferrer">زيارة موقع Tanzil</a>
+        </div>
+      </section>
+    </main>
+    <footer>نسأل الله القبول والنفع</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

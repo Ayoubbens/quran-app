@@ -1,0 +1,10 @@
+{
+  "name": "القرآن الكريم من الأعلى إلى الناس",
+  "short_name": "القرآن الكريم",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "lang": "ar",
+  "dir": "rtl"
+}
